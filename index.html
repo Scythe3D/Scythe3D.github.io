@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Justice Kankam — personal portfolio featuring computer science, data science, projects, and interactive experiments.">
+<meta name="theme-color" content="#f2f0de">
+<meta property="og:title" content="Justice Kankam | Personal Portfolio">
+<meta property="og:description" content="Projects, data work, and interactive experiments in computer science and data science.">
+<meta property="og:type" content="website">
 <title>justice kankam</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -204,10 +209,29 @@ h1{top:41%;font-size:14.5cqw;line-height:.95;padding:0 5%}
 .lab-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 @media(max-width:560px){.lab-stats{grid-template-columns:1fr}.lab-chart{min-height:160px}.lab-bar{min-width:28px}.lab-controls>*{flex:1 1 130px}}
 
+
+/* Visual polish and accessibility refinements */
+html{scroll-behavior:smooth}
+body{line-height:1.45}
+:focus-visible{outline:3px solid #e7c15b!important;outline-offset:4px}
+.skip-link{position:fixed;z-index:100;left:12px;top:10px;transform:translateY(-160%);background:#f2f0de;color:#70283a;padding:10px 14px;font:700 15px 'Courier Prime',monospace}
+.skip-link:focus{transform:translateY(0)}
+.shell{max-width:1480px;margin-left:auto;margin-right:auto;gap:0 18px;padding-left:clamp(10px,2vw,26px);padding-right:clamp(10px,2vw,26px)}
+.red{border-radius:28px 0 0 0;box-shadow:0 12px 30px #45132222}
+.man{border-radius:0 18px 18px 0}
+.cards,.polas{align-items:stretch}
+.card{border-radius:2px}
+.card:focus-visible{outline-offset:5px}
+.lab-panel{border:1px solid #e6d8c5}
+.lab-chart{scrollbar-width:thin}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:720px){.shell{padding-left:10px;padding-right:10px}.red{border-radius:18px 18px 0 0}.man{border-radius:0 0 18px 18px}}
+
 </style>
 </head>
 <body>
-<main class="stage" id="home" data-view>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<main class="stage" id="home" data-view tabindex="-1">
   <div class="pink grain"></div>
   <div class="tape-paper grain"></div>
   <div class="grid-paper"></div>
@@ -253,7 +277,8 @@ h1{top:41%;font-size:14.5cqw;line-height:.95;padding:0 5%}
 <a class="back" href="#home"><svg viewBox="0 0 40 110" fill="none" stroke="#b9bcc2" stroke-width="3.2" stroke-linecap="round"><path d="M26 22V84a12 12 0 0 1-24 0V18a14 14 0 0 1 28 0V86a8 8 0 0 1-16 0V30"/></svg>back to homepage</a>
 <a class="pgabout" href="#about">more about me!</a>
 <div class="shell"><div class="red grain"><h2>Personal Statement</h2><p>I've always been interested in technology, but I didn't really know what I wanted to do with that interest at first. Over time, I've found myself becoming more interested in programming, computer science, and especially data science.</p><p>A big turning point for me was Digital Scholars. For my capstone, I decided to analyze NBA statistics because basketball is something I genuinely enjoy. I wanted to see if I could predict how many points a player scores based on how many shots they take. I spent a lot of time working through Python, cleaning data, fixing errors, and trying to make sense of my results. It wasn't always easy, but I enjoyed being able to take something I was interested in and explore it in a completely different way.</p><p>That experience made data science click for me. Since then, I've participated in Data4All at UChicago, explored programming through Hack Club, and helped build my school's first FTC robotics team. Each experience has introduced me to something new, and I've realized how much I enjoy learning by actually building things, experimenting, and figuring problems out along the way.</p><p>I don't have everything figured out yet, and I don't think I need to. There's still so much I haven't explored. I want to keep learning, take on projects that challenge me, and see what I can create along the way.</p></div>
-<aside class="man"><a class="s2" href="#projects">All Projects</a><a class="t2" href="#statement"><em>read my personal statement!</em></a></aside></div></div></section><section class="view" id="data-work" data-view><div class="pg">
+<aside class="man"><a class="s2" href="#projects">All Projects</a><a class="t2" href="#statement"><em>read my personal statement!</em></a></aside></div></div></section><div id="main-content" tabindex="-1"></div>
+<section class="view" id="data-work" data-view><div class="pg">
 <div class="top"><i class="p grain"></i><i class="g grain"></i></div>
 <a class="back" href="#home"><svg viewBox="0 0 40 110" fill="none" stroke="#b9bcc2" stroke-width="3.2" stroke-linecap="round"><path d="M26 22V84a12 12 0 0 1-24 0V18a14 14 0 0 1 28 0V86a8 8 0 0 1-16 0V30"/></svg>back to homepage</a>
 <a class="pgabout" href="#about">more about me!</a>
