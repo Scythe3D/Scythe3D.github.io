@@ -242,3 +242,9 @@ body{line-height:1.45}
 .project-callout p{color:#44383a!important;margin:0!important}
 .project-cover::after{content:"";position:absolute;inset:10px;border:1px solid #ffffff88;transform:rotate(-2deg)}
 @media(max-width:560px){.project-stats{grid-template-columns:1fr}.project-stat{display:flex;align-items:center;justify-content:space-between;gap:12px}.project-stat b{font-size:24px}.project-stat span{max-width:50%;text-align:right}}
+
+/* External project links and accessible modal states */
+.project-external-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:10px 14px;background:#f6f0df;color:#70283a!important;font:700 15px 'Courier Prime',monospace;text-decoration:underline;text-underline-offset:3px}
+.mod[aria-hidden="true"]{visibility:hidden}
+.mod.on[aria-hidden="false"]{visibility:visible}
+.sheetp a:focus-visible{outline:3px solid #d4a62d;outline-offset:3px}
