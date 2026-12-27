@@ -18,7 +18,7 @@ The site currently uses a single main `index.html` file. Styles and scripts are 
 
 ### Player Data Explorer
 
-A small data-exploration interface with search, metric selection, sorting, summary statistics, and a dynamically rendered chart/table. It uses fictional sample records created for the demo. The values are not real NBA statistics and should not be used as factual data.
+A data-exploration interface with search, metric selection, sorting, summary statistics, a dynamically rendered chart/table, and a second analysis view with a scatterplot, Pearson correlation, and a least-squares regression line. It uses fictional sample records created for the demo. The values are not real NBA statistics and should not be used as factual data.
 
 ### Sorting Visualizer
 
@@ -46,4 +46,4 @@ The interactive labs are additional prototypes and are clearly identified as suc
 
 ## License
 
-See [LICENSE.md](./LICENSE.md). The repository is public for viewing, but no permission is granted to reuse or redistribute its code, writing, images, or other content without permission from the copyright holder.
+See [LICENSE.md](./LICENSE.md). The repository is public for viewing, but no permission is granted to reuse or redistribute its code, writing, images, or other content without permission from the copyright holder. This is an all-rights-reserved notice, not an open-source license.
