@@ -26,6 +26,10 @@ The Player Data Explorer and regression panel use fictional sample records creat
 
 The Sorting Visualizer demonstrates insertion sort and its operation counts.
 
+## Project status
+
+The NBA Scoring Efficiency capstone, Boomerang Mania game jam project, Data4All workshop, and Digital Scholars cohort are completed experiences. Mather RoboRangers is an ongoing team activity; its separate team website is linked from the portfolio.
+
 ## Running locally
 
 Open `index.html` in a modern browser. No build step, package installation, or API key is required.
