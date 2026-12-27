@@ -1,6 +1,6 @@
 const M={
 boom:["Top Work","Boomerang Mania","<p>A video game built in Godot with a three-person team during a 12-hour Hack Club Haven hackathon.</p><p>We had little Godot experience, so we debugged, adapted our plan, and got the game playable. It placed in the top three and was our first hackathon project.</p>"],
-ftc:["Team Project","Mather RoboRangers — FTC Team 37422","<p>Co-Founder &amp; Team Lead of Mather High School's first FIRST Tech Challenge team. I help coordinate meetings and build timelines while supporting robot design, building, programming, recruitment, and team organization.</p><p><strong>Rookie season snapshot — Dec. 27, 2026:</strong> 7–3–0 after 10 official matches; 11th of 52 Chicago teams and 2nd among Chicago rookie teams. The team has not yet qualified for the next level.</p><p>Next scheduled events: Meet 3 at Gantz on Jan. 16, 2027, followed by the League Tournament at Parker on Jan. 23, 2027.</p>"],
+ftc:["Team Project","Mather RoboRangers — FTC Team 37422","<p>Co-Founder &amp; Team Lead of Mather High School's first FIRST Tech Challenge team. I help coordinate meetings and build timelines while supporting robot design, building, programming, recruitment, and team organization.</p><p><strong>Rookie season snapshot — Dec. 27, 2026:</strong> 7–3–0 after 10 official matches; 11th of 52 Chicago teams and 2nd among Chicago rookie teams. The team had not yet qualified for the next level at that snapshot.</p><p>For current team information, visit the <a class='l' href='https://robo-rangers.my.canva.site/' target='_blank' rel='noopener noreferrer'>RoboRangers team website ↗</a>.</p>"],
 d4a:["Program","Data4All HS Bridge Workshop","<p>Completed the University of Chicago Data Science Institute's multi-week Saturday workshop (Sept. to Nov. 2026).</p><p>I used Python, Pandas, and statistics to explore public-health datasets, worked with a mentor, and presented my findings.</p>"],
 ds:["Program","Digital Scholars Program","<p>Completed the Data Science cohort and earned two Data Science Discoveries certifications, with hands-on Python, statistics, and Jupyter Notebooks. The NBA capstone came out of this program.</p>"]};
 const V=[...document.querySelectorAll('[data-view]')],mod=document.getElementById('mod');
@@ -10,7 +10,28 @@ document.addEventListener('click',e=>{
  const m=e.target.closest('[data-m]');if(m&&m.dataset.m==='nba'){location.hash='nba';return}if(m){const d=M[m.dataset.m];mk.textContent=d[0];mt.textContent=d[1];mb.innerHTML=d[2];mod.classList.add('on');return}
  const s=e.target.closest('[data-s]');if(s){document.getElementById('pick').style.display=s.dataset.s?'none':'';['top','oth'].forEach(i=>document.getElementById(i).classList.toggle('on',i===s.dataset.s));return}
  if(e.target===mod||e.target.closest('.x'))mod.classList.remove('on')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')mod.classList.remove('on')});
+let lastModalTrigger=null;
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-m]');
+ if(trigger&&trigger.dataset.m!=='nba'&&mod.classList.contains('on')){
+  lastModalTrigger=trigger;mod.setAttribute('aria-hidden','false');
+  const close=mod.querySelector('.x');if(close)close.focus();
+ }
+ if(e.target===mod||e.target.closest('.x')){
+  mod.setAttribute('aria-hidden','true');if(lastModalTrigger)lastModalTrigger.focus();
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(!mod.classList.contains('on'))return;
+ if(e.key==='Escape'){mod.classList.remove('on');mod.setAttribute('aria-hidden','true');if(lastModalTrigger)lastModalTrigger.focus();return}
+ if(e.key==='Tab'){
+  const items=[...mod.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
+  if(!items.length)return;
+  const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
 
 /* Interactive lab: fictional sample data for UI demonstration only. */
 const demoPlayers=[
