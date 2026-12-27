@@ -268,9 +268,10 @@ body{line-height:1.45}
 <a class="pgabout" href="#about">more about me!</a>
 <div class="shell"><div class="red grain"><h2>About me</h2><p>I'm Justice Kankam, a junior at Stephen T. Mather High School in Chicago. I'm exploring computer science and data science by building things, from data analyses to a game to a robot.</p>
 <p>In the classroom I'm at a 4.73 weighted / 3.93 unweighted GPA and ranked 10th of 364, up from 24th of 352 as a freshman. I'm taking AP Calculus AB and AP Physics 1 this year, and I took a college computer science course (CIS 101) over the summer.</p>
-<p>My data work started in the Digital Scholars data science cohort, where I earned two Data Science Discoveries certifications and built my NBA capstone. This fall I joined the Data4All Bridge Workshop at the University of Chicago Data Science Institute, working in Python and Pandas on public health data with a mentor.</p>
-<p>Through Hack Club I've learned to pick up tools I've never used: my team built a game in Godot in 12 hours with almost no Godot experience, and it placed in the top three.</p>
-<p>I also co-founded Mather's first FIRST Tech Challenge robotics team. I helped set up how the team runs (weekly meetings, build timelines, recruitment and branding) and support teammates on design, building, and programming. As a rookie team we're 19th of 44, with 3 wins in 5 matches.</p>
+<p>My data work started in the Digital Scholars data science cohort, where I earned two Data Science Discoveries certifications and built my NBA capstone. I also completed the Data4All HS Bridge Workshop at the University of Chicago Data Science Institute, using Python and Pandas to explore public-health data with a mentor.</p>
+<p>Through Hack Club, my team built a game in Godot during a 12-hour hackathon. I contributed to the interface, visuals, and sound, and the game placed in the top three by audience vote.</p>
+<p>I'm the Co-Founder and Team Lead of Mather's RoboRangers, FIRST Tech Challenge Team 37422. I helped establish the school's first FTC team and coordinate its meetings, build timelines, recruitment, and technical work. In our rookie 2026–27 season, we reached a 7–3–0 record after 10 official matches, ranking 11th among 52 Chicago teams and 2nd among Chicago rookie teams (Dec. 27, 2026 snapshot). We have not yet qualified for the next level.</p>
+<p>Outside those projects, I'm involved in Track &amp; Field and team management, College Possible, and GAGA Club. I've also completed more than 20 hours of community and school volunteering.</p>
 <p><a class="l" href="https://github.com/Scythe3D" target="_blank" rel="noopener">github.com/Scythe3D</a><br><a class="l" href="https://linkedin.com/in/justice-kankam-844477417" target="_blank" rel="noopener">linkedin.com/in/justice-kankam-844477417</a></p></div>
 <aside class="man"><a class="s2" href="#projects">All Projects</a><a class="t2" href="#statement"><em>read my personal statement!</em></a></aside></div></div></section><section class="view" id="statement" data-view><div class="pg">
 <div class="top"><i class="p grain"></i><i class="g grain"></i></div>
@@ -285,7 +286,6 @@ body{line-height:1.45}
 <button class="card" data-m="nba"><b>Data Note 1</b><span>NBA Scoring Efficiency</span></button>
 <button class="card" data-m="d4a"><b>Data Note 2</b><span>Data4All Bridge Workshop</span></button>
 <button class="card" data-m="ds"><b>Data Note 3</b><span>Digital Scholars Program</span></button>
-<button class="card" data-m="wip"><b>Data Note 4</b><span>Next project</span></button>
 <a class="card" href="#data-lab"><b>Interactive Lab</b><span>Data Explorer</span></a>
 <a class="card" href="#algorithm-lab"><b>Programming Lab</b><span>Sorting Visualizer</span></a></div></div>
 <aside class="man"><a class="s2" href="#projects">All Projects</a><a class="t2" href="#statement"><em>read my personal statement!</em></a></aside></div></div></section><section class="view" id="projects" data-view><div class="pg">
@@ -400,10 +400,9 @@ body{line-height:1.45}
 <script>
 const M={
 boom:["Top Work","Boomerang Mania","<p>A video game built in Godot with a three-person team during a 12-hour Hack Club Haven hackathon.</p><p>We had little Godot experience, so we debugged, adapted our plan, and got the game playable. It placed in the top three and was our first hackathon project.</p>"],
-ftc:["Other Project","FTC Robotics Team","<p>I co-founded Mather's first FIRST Tech Challenge team. I help coordinate meetings and timelines, support robot design, building, and programming, and work on branding and recruitment.</p><p>The rookie team is ranked 19th of 44 with 3 wins in 5 matches.</p>"],
-d4a:["Data Note","Data4All Bridge Workshop","<p>A multi-week Saturday program at the University of Chicago Data Science Institute (Sept to Nov 2026).</p><p>I used Python, Pandas, and statistics on real-world public health datasets, worked with a mentor, and presented my findings.</p>"],
-ds:["Data Note","Digital Scholars Program","<p>Completed the Data Science cohort and earned two Data Science Discoveries certifications, with hands-on Python, statistics, and Jupyter Notebooks. The NBA capstone came out of this program.</p>"],
-wip:["Data Note","Next project","<p>Work in progress...</p>"]};
+ftc:["Team Project","Mather RoboRangers — FTC Team 37422","<p>Co-Founder &amp; Team Lead of Mather High School's first FIRST Tech Challenge team. I help coordinate meetings and build timelines while supporting robot design, building, programming, recruitment, and team organization.</p><p><strong>Rookie season snapshot — Dec. 27, 2026:</strong> 7–3–0 after 10 official matches; 11th of 52 Chicago teams and 2nd among Chicago rookie teams. The team has not yet qualified for the next level.</p><p>Next scheduled events: Meet 3 at Gantz on Jan. 16, 2027, followed by the League Tournament at Parker on Jan. 23, 2027.</p>"],
+d4a:["Program","Data4All HS Bridge Workshop","<p>Completed the University of Chicago Data Science Institute's multi-week Saturday workshop (Sept. to Nov. 2026).</p><p>I used Python, Pandas, and statistics to explore public-health datasets, worked with a mentor, and presented my findings.</p>"],
+ds:["Program","Digital Scholars Program","<p>Completed the Data Science cohort and earned two Data Science Discoveries certifications, with hands-on Python, statistics, and Jupyter Notebooks. The NBA capstone came out of this program.</p>"]};
 const V=[...document.querySelectorAll('[data-view]')],mod=document.getElementById('mod');
 function route(){const h=location.hash.slice(1);const t=document.getElementById(h);V.forEach(v=>v.classList.remove('on'));(t&&t.dataset.view!==undefined?t:document.getElementById('home')).classList.add('on');window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
