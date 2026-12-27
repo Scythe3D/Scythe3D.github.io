@@ -1,38 +1,49 @@
 # Personal Website
 
-This repository contains the source code for my personal website:
-
 **Live site:** https://scythe3d.github.io  
-**Source:** [index.html](./index.html)
+**Source code:** [index.html](./index.html)
 
-## About
-
-The website is a personal portfolio built as a single-page experience. It uses a scrapbook-inspired visual design, responsive layouts, and in-page navigation to organize information about me and my work.
+This repository contains the source for my personal portfolio. It uses a scrapbook-inspired visual design and organizes information about my interests, activities, projects, and data-science work.
 
 ## Built with
 
-- HTML
-- CSS
-- JavaScript
+- HTML for page structure
+- CSS for layout, responsive styling, and visual design
+- Vanilla JavaScript for navigation and interactive projects
 - Google Fonts
 
-The site is currently kept in a single `index.html` file, with its styles and scripts included in that file.
+The site currently uses a single main `index.html` file. Styles and scripts are included in that file, so no build process or package installation is required.
+
+## Interactive projects
+
+### Player Data Explorer
+
+A small data-exploration interface with search, metric selection, sorting, summary statistics, and a dynamically rendered chart/table. It uses fictional sample records created for the demo. The values are not real NBA statistics and should not be used as factual data.
+
+### Sorting Visualizer
+
+An interactive insertion-sort demonstration. It generates arrays, visualizes comparisons and shifts, and reports the operation counts. It also explains the algorithm's best-, average-, and worst-case time complexity.
+
+These are browser-based learning projects built with HTML, CSS, and JavaScript. They do not require an API key or external data service.
 
 ## Running locally
 
-1. Download or clone this repository.
-2. Open `index.html` in a web browser.
+1. Clone or download this repository.
+2. Open `index.html` in a modern web browser.
+3. Navigate to **Data Work** to open the interactive projects.
 
-No build step or package installation is currently required.
+No build step is currently required.
 
 ## Deployment
 
-The site is hosted with GitHub Pages from this repository. Updates to the published files on the configured branch are deployed through GitHub Pages.
+The website is hosted with GitHub Pages from this repository. The repository's Pages configuration is already enabled. Commits to the configured publishing branch are used by GitHub Pages to update the live site.
 
 ## Development notes
 
-The initial version of this website was created with assistance from Claude. I am continuing to review the code, understand how it works, and develop the site as a personal project. AI assistance is part of the development process; this repository is the source for the published website.
+The initial version of this website was created with assistance from Claude. I am continuing to review the code, understand how it works, and develop the site as a personal project. AI assistance is part of the development process; the repository is the source for the published website.
 
----
+The interactive labs are additional prototypes and are clearly identified as such. Their fictional sample data is for interface demonstration only.
 
-This project is a work in progress.
+## License
+
+See [LICENSE.md](./LICENSE.md). The repository is public for viewing, but no permission is granted to reuse or redistribute its code, writing, images, or other content without permission from the copyright holder.
