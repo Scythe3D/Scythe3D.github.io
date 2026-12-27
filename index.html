@@ -318,6 +318,17 @@ body{line-height:1.45}
 <div class="lab-stats"><div class="lab-stat"><b id="player-count">0</b><span>PLAYERS SHOWN</span></div><div class="lab-stat"><b id="player-average">—</b><span>AVERAGE METRIC</span></div><div class="lab-stat"><b id="player-leader">—</b><span>TOP RESULT</span></div></div>
 <div class="lab-chart" id="player-chart" role="img" aria-label="Bar chart of the selected player metric"></div>
 <div class="lab-table-wrap"><table class="lab-table"><thead><tr><th>Player</th><th>Team</th><th>PPG</th><th>APG</th><th>RPG</th></tr></thead><tbody id="player-rows"></tbody></table></div>
+<div class="lab-panel" style="margin-top:22px">
+<h3>Relationship &amp; regression</h3>
+<p>Compare two variables with a Pearson correlation and a simple least-squares regression line.</p>
+<div class="lab-controls">
+<label>X variable<select id="player-x"><option value="points">Points per game</option><option value="assists">Assists per game</option><option value="rebounds">Rebounds per game</option></select></label>
+<label>Y variable<select id="player-y"><option value="assists">Assists per game</option><option value="points">Points per game</option><option value="rebounds">Rebounds per game</option></select></label>
+</div>
+<div class="lab-stats"><div class="lab-stat"><b id="player-correlation">—</b><span>PEARSON CORRELATION (r)</span></div><div class="lab-stat"><b id="player-slope">—</b><span>REGRESSION SLOPE</span></div><div class="lab-stat"><b id="player-r2">—</b><span>R-SQUARED</span></div></div>
+<div id="player-scatter" role="img" aria-label="Scatterplot with a fitted linear regression line"></div>
+<p class="lab-note">Interpretation reminder: correlation describes the strength and direction of a linear relationship. It does not prove causation. This model uses only the fictional demo records shown above.</p>
+</div>
 <p class="lab-note">Data note: these invented values are only for demonstrating front-end data handling. They should not be cited or treated as real player performance.</p>
 </div>
 <div class="lab-links"><a class="btn" href="#algorithm-lab">Next: Sorting Visualizer</a><a class="btn" href="https://github.com/Scythe3D/Scythe3D.github.io" target="_blank" rel="noopener">View source on GitHub</a></div>
@@ -434,6 +445,29 @@ function renderPlayerLab(){
 ["player-search","player-metric","player-sort"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id==="player-search"?"input":"change",renderPlayerLab)});
 const playerReset=document.getElementById('player-reset');if(playerReset)playerReset.addEventListener('click',()=>{document.getElementById('player-search').value="";document.getElementById('player-metric').value="points";document.getElementById('player-sort').value="desc";renderPlayerLab()});
 renderPlayerLab();
+function renderRegressionLab(){
+ const box=document.getElementById('player-scatter');if(!box)return;
+ const xKey=document.getElementById('player-x').value,yKey=document.getElementById('player-y').value;
+ const xs=demoPlayers.map(p=>p[xKey]),ys=demoPlayers.map(p=>p[yKey]),n=xs.length;
+ const mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;
+ const cov=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0);
+ const vx=xs.reduce((s,x)=>s+(x-mx)**2,0),vy=ys.reduce((s,y)=>s+(y-my)**2,0);
+ const slope=vx?cov/vx:0,intercept=my-slope*mx,r=(vx&&vy)?cov/Math.sqrt(vx*vy):0,r2=r*r;
+ document.getElementById('player-correlation').textContent=r.toFixed(3);
+ document.getElementById('player-slope').textContent=slope.toFixed(3);
+ document.getElementById('player-r2').textContent=r2.toFixed(3);
+ const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+ const W=680,H=280,L=54,R=18,T=16,B=48,innerW=W-L-R,innerH=H-T-B;
+ const sx=x=>L+(x-minX)/(maxX-minX||1)*innerW,sy=y=>T+innerH-(y-minY)/(maxY-minY||1)*innerH;
+ const clampY=y=>Math.max(minY,Math.min(maxY,y));
+ const ticks=Array.from({length:5},(_,i)=>i/4);
+ const grid=ticks.map(t=>{const y=T+t*innerH;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#d8c9bc"/>'}).join("");
+ const points=xs.map((x,i)=>'<circle cx="'+sx(x)+'" cy="'+sy(ys[i])+'" r="5" fill="#b03a50"><title>'+demoPlayers[i].name+': '+x.toFixed(1)+', '+ys[i].toFixed(1)+'</title></circle>').join("");
+ const x1=sx(minX),x2=sx(maxX),y1=sy(clampY(slope*minX+intercept)),y2=sy(clampY(slope*maxX+intercept));
+ box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Scatterplot of '+metricLabels[xKey]+' versus '+metricLabels[yKey]+'"><rect width="'+W+'" height="'+H+'" fill="#f6f0df"/>'+grid+'<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="#59484a"/><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#59484a"/><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#d4a62d" stroke-width="3"/>'+points+'<text x="'+(W/2)+'" y="'+(H-10)+'" text-anchor="middle" fill="#514448" font-size="12">'+metricLabels[xKey]+'</text><text x="14" y="'+(H/2)+'" transform="rotate(-90 14 '+(H/2)+')" text-anchor="middle" fill="#514448" font-size="12">'+metricLabels[yKey]+'</text></svg>';
+}
+['player-x','player-y'].forEach(id=>document.getElementById(id).addEventListener('change',renderRegressionLab));
+renderRegressionLab();
 
 /* Insertion-sort animation with cancellable runs. */
 let sortValues=[],sortRun=0,sortComparisons=0,sortShifts=0;
