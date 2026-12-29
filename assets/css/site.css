@@ -257,3 +257,7 @@ body{line-height:1.45}
 .contact-card h3{margin:0 0 6px;font:700 1rem 'Courier Prime',monospace}
 .contact-card p{margin:0;overflow-wrap:anywhere}
 @media(max-width:640px){.contact-card{padding:12px}.project-status{font-size:10px}}
+
+.dataguard-cover{background:linear-gradient(135deg,#c8d8ed,#8db4d7 52%,#315b88)}
+.pipelinelab-cover{background:linear-gradient(135deg,#c8e1d8,#79b9a8 52%,#276c65)}
+.querylab-cover{background:linear-gradient(135deg,#c9e6e9,#78c4cc 52%,#267c89)}
