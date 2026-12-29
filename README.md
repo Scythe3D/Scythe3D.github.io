@@ -16,7 +16,7 @@ A scrapbook-inspired personal portfolio built with HTML, CSS, and vanilla JavaSc
 
 - [NBA Scoring Efficiency](./projects/nba-scoring-efficiency.html) — Digital Scholars capstone using 2025–26 NBA per-game statistics, Python, Pandas, and linear regression.
 - [Boomerang Mania](./projects/boomerang-mania.html) — Godot game built with a three-person team during a 12-hour Hack Club Haven hackathon.
-- [Mather RoboRangers — FTC Team 37422](https://robo-rangers.my.canva.site/) — separate team website.
+- [Mather RoboRangers — FTC Team 37422](https://hare-dhhhd2.my.canva.site/) — separate team website.
 - [Data4All HS Bridge Workshop](./projects/data4all.html) — University of Chicago Data Science Institute workshop experience.
 - [Digital Scholars](./projects/digital-scholars.html) — data science cohort and capstone context.
 
