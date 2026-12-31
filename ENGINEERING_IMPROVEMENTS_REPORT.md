@@ -53,9 +53,18 @@ New coverage: quotas, rate limiting (429 + Retry-After), run queue promotion/can
 1. **PipelineLab execution-slot leak** — `_wait_for_run` early return skipped `MANAGER.finish`; slot stayed occupied forever. Fixed + regression-covered by queue tests.
 2. **QueryLab bare `REINDEX`** bypasses the SQLite authorizer (runs without confirmation). Assessed as low-risk — rebuilds indexes only, cannot alter logical data. Documented as a known limitation in README and test comments rather than weakening controls.
 
+## Dependency security remediation
+
+The first scheduled `pip-audit` run found real advisories; all were remediated and re-audited clean (`found=0` on 2026-12-31):
+
+- **starlette 0.45.3 PYSEC advisories** (via fastapi 0.115.8) → upgraded all three apps to `fastapi==0.170.8` (starlette 1.x). One test-visible change: Starlette 1.x strips the router prefix from `route.path`, so metrics labels are `route="/health"` rather than `"/api/health"` — assertions updated in DataGuard and PipelineLab `test_hardening.py`. Full suites re-run green after the upgrade.
+- **python-multipart 0.0.20 PYSEC-2026-3036/3037/3038/3039/3040/1852** → `python-multipart==0.0.31` in DataGuard and PipelineLab (QueryLab does not use multipart uploads).
+- **pytest 8.3.5 PYSEC-2026-1845** → `pytest==9.0.3` in DataGuard `requirements.txt` (pytest is pinned there because CI installs only that file); DataGuard suite re-run: 153 passed.
+- **depcheck.sh false positive** — the findings detector matched the string "vulnerabilities" inside pip-audit's "No known vulnerabilities found" line, producing `found=1` and a spurious ntfy alert. Fixed to match only `Found N known vulnerabilities`; verified `found=0` on the clean audit.
+
 ## Deployment
 
-Deployed to Hack Club Nest 2026-12-31: `git pull` + `pip install` + `systemctl restart` per app. All three services `active`, all `/api/health` endpoints 200, new `/api/metrics` and `/api/health/deep` verified over public HTTPS. DataGuard's new `scikit-learn==1.6.1` installed successfully (1.6.1 confirmed on server).
+Deployed to Hack Club Nest 2026-12-31: `git pull` + `pip install` + `systemctl restart` per app. All three services `active`, all `/api/health` endpoints 200, new `/api/metrics` and `/api/health/deep` verified over public HTTPS. DataGuard's new `scikit-learn==1.6.1` installed successfully (1.6.1 confirmed on server). Post-deploy public smoke test: **29/29 PASS** (registration/login isolation, dataset upload/profile/report, pipeline run + artifacts, QueryLab samples/query/ATTACH and `load_extension` blocked). Backup taken before deployment; isolated restore previously verified against backup `20261230-225444` (integrity ok, row counts match live).
 
 ## Maintenance automation (Nest systemd)
 
