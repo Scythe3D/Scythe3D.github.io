@@ -17,10 +17,10 @@ All timers use `Persistent=true` where supported, so missed runs fire at next bo
 **What they do**
 
 - **cleanup.sh** — sources each app's `app.env`, runs `python -m app.maintenance --cleanup --json` in each backend. Deletes only: stale temp uploads, expired run artifacts (PipelineLab, metadata kept), old/orphaned backup files (QueryLab), orphaned dataset/run dirs, expired validation results (DataGuard). Never touches active runs, managed databases, or user-owned files. Idempotent; every deletion is logged.
-- **healthcheck.sh** — `systemctl is-active` for the three app services, `curl /api/health` on ports 8101–8103, disk >85% and memory >90% checks. Appends one line per run; on any failure sends an email alert.
-- **depcheck.sh** — creates/uses `/root/apps/maintenance-venv` with `pip-audit`, audits each app's pinned `requirements.txt`. Report-only — it never upgrades anything. Findings trigger an email alert.
+- **healthcheck.sh** — `systemctl is-active` for the three app services, `curl /api/health` on ports 8101–8103, disk >85% and memory >90% checks. Appends one line per run; on any failure posts to ntfy.
+- **depcheck.sh** — creates/uses `/root/apps/maintenance-venv` with `pip-audit`, audits each app's pinned `requirements.txt`. Report-only — it never upgrades anything. Findings trigger an ntfy alert.
 
-**Alerts** — email to `justicekankam920@gmail.com` via FormSubmit (`formsubmit.com/ajax/<address>`). FormSubmit's first message to a new address sends an activation link that must be clicked once before delivery works. Notes: `formsubmit.co` is dead (NXDOMAIN) — the service moved to `.com`; its TLS chain is incomplete for the container's CA store so scripts use `curl -k` (payload is a plain-text alert, no credentials). If FormSubmit ever stops working, swap `ALERT_EMAIL` in both scripts for another provider (e.g. Web3Forms with an access key).
+**Alerts** — ntfy.sh topic `scythe3d-nest-alerts-x7k2q`. Subscribe at https://ntfy.sh/scythe3d-nest-alerts-x7k2q (or the ntfy app) to receive push notifications. The topic is unguessable-ish but public-by-design; it carries only failure notices, never data. (Email alerting was evaluated and dropped: FormSubmit is defunct, Web3Forms free tier blocks server-side calls, and Gmail SMTP needs an App Password.)
 
 ### On this Windows PC (Task Scheduler)
 

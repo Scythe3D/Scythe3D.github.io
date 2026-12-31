@@ -71,10 +71,10 @@ Deployed to Hack Club Nest 2026-12-31: `git pull` + `pip install` + `systemctl r
 | Timer | Schedule | Purpose |
 |---|---|---|
 | `scythe3d-cleanup.timer` | daily 04:30 UTC | runs `python -m app.maintenance --cleanup` for all three apps; logs to `/root/apps/maintenance/cleanup.log` |
-| `scythe3d-healthcheck.timer` | every 15 min (3 min after boot) | checks systemd state, health endpoints, disk (>85%) and memory (>90%); logs + email alert on failure |
+| `scythe3d-healthcheck.timer` | every 15 min (3 min after boot) | checks systemd state, health endpoints, disk (>85%) and memory (>90%); logs + ntfy.sh alert on failure |
 | `scythe3d-depcheck.timer` | Sundays 05:00 UTC | `pip-audit` against each `requirements.txt` in `/root/apps/maintenance-venv`; report-only, alerts on findings |
 
-Alerts are emailed to `justicekankam920@gmail.com` via FormSubmit (see `MAINTENANCE_RUNBOOK.md` for the activation step and provider caveats). No secrets stored; scripts contain only public config.
+Alert topic: `https://ntfy.sh/scythe3d-nest-alerts-x7k2q` — subscribe in the ntfy app to receive failure notifications. No secrets stored; scripts contain only public config.
 
 ## Remaining limitations
 
