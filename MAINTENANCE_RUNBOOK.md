@@ -17,10 +17,10 @@ All timers use `Persistent=true` where supported, so missed runs fire at next bo
 **What they do**
 
 - **cleanup.sh** — sources each app's `app.env`, runs `python -m app.maintenance --cleanup --json` in each backend. Deletes only: stale temp uploads, expired run artifacts (PipelineLab, metadata kept), old/orphaned backup files (QueryLab), orphaned dataset/run dirs, expired validation results (DataGuard). Never touches active runs, managed databases, or user-owned files. Idempotent; every deletion is logged.
-- **healthcheck.sh** — `systemctl is-active` for the three app services, `curl /api/health` on ports 8101–8103, disk >85% and memory >90% checks. Appends one line per run; on any failure posts to ntfy.
+- **healthcheck.sh** — `systemctl is-active` for the three app services, `curl /api/health` on ports 8101–8103, disk >85% and memory >90% checks. Appends one line per run; on any failure posts to ntfy. If `/root/apps/maintenance/healthchecks.env` exists containing `PING_URL=<healthchecks.io ping URL>`, it also pings that URL every run (dead-man switch: alerts if the container or timer stops entirely) and hits `<url>/fail` on failed checks.
 - **depcheck.sh** — creates/uses `/root/apps/maintenance-venv` with `pip-audit`, audits each app's pinned `requirements.txt`. Report-only — it never upgrades anything. Findings trigger an ntfy alert.
 
-**Alerts** — ntfy.sh topic `scythe3d-nest-alerts-x7k2q`. Subscribe at https://ntfy.sh/scythe3d-nest-alerts-x7k2q (or the ntfy app) to receive push notifications. The topic is unguessable-ish but public-by-design; it carries only failure notices, never data. (Email alerting was evaluated and dropped: FormSubmit is defunct, Web3Forms free tier blocks server-side calls, and Gmail SMTP needs an App Password.)
+**Alerts** — ntfy.sh topic `scythe3d-nest-alerts-x7k2q`. Subscribe at https://ntfy.sh/scythe3d-nest-alerts-x7k2q (or the ntfy app) to receive push notifications. The topic is unguessable-ish but public-by-design; it carries only failure notices, never data. Optional dead-man switch: create a free check at https://healthchecks.io and put its ping URL in `/root/apps/maintenance/healthchecks.env` as `PING_URL=...`. (Email alerting was evaluated and dropped: FormSubmit is defunct, Web3Forms free tier blocks server-side calls, and Gmail SMTP needs an App Password.)
 
 ### On this Windows PC (Task Scheduler)
 
